@@ -1,0 +1,13 @@
+Error Code: E001
+
+Problem:
+Required component not found.
+
+Causes:
+- Missing DLL file
+- Corrupted installation package
+
+Solutions:
+- Reinstall AISLM
+- Restore missing dependency files
+- Verify installation media integrity

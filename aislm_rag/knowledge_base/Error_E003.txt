@@ -1,0 +1,45 @@
+TITLE:
+Error E003 during launch of LineDrawApp
+
+ERROR CODE:
+Error E003
+
+ERROR MESSAGE:
+Installation manifest not found — installation is incomplete.
+
+PROBLEM:
+The application cannot validate any of its dependencies because the central registry is missing.
+
+ISSUE:
+The dependency_validator.py script cannot find the manifest.json file in the application's working directory. Without this file, the application does not know which files it requires to run safely.
+
+SYMPTOMS:
+- The LineDrawApp GUI fails to open.
+- An error dialog immediately appears showing "[E003] CRITICAL manifest.json".
+- The application exits immediately.
+
+CAUSE:
+- The setup_simulator.py installer script was never run.
+- The manifest.json file was accidentally deleted by the user.
+
+SOLUTION:
+1. Run the installer simulator to generate a fresh manifest.json and copy all required dependency files. Open PowerShell and run:
+   python installer\setup_simulator.py --action install
+
+WORKAROUND:
+- (none)
+
+PRODUCTS:
+LineDrawApp Simulator
+
+APPLIES TO:
+LineDrawApp v1.0.0 and above.
+
+ADDITIONAL INFORMATION:
+Without the manifest, the application assumes its installation environment is completely broken and safely aborts the startup process.
+
+NOTES:
+- You can manually simulate this error by deleting the dist\manifest.json file before launching the EXE.
+
+SOURCE:
+LineDrawApp internal documentation

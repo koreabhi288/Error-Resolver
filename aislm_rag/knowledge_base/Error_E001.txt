@@ -1,0 +1,46 @@
+TITLE:
+Error E001 during launch of LineDrawApp
+
+ERROR CODE:
+Error E001
+
+ERROR MESSAGE:
+Required component not found.
+
+PROBLEM:
+The application cannot start because a required dependency file (like a DLL or config file) is missing from the installation directory.
+
+ISSUE:
+During startup dependency validation, the system could not locate a file listed in the manifest.json registry.
+
+SYMPTOMS:
+- The LineDrawApp GUI fails to open.
+- An error dialog appears showing "[E001] CRITICAL" and the path of the missing file (e.g., libs/render_engine.dll).
+- The validation.log and launch.log record a validation failure with ErrorCode=E001.
+
+CAUSE:
+- The user accidentally deleted a dependency file from the dist/ folder.
+- Antivirus software quarantined a DLL file.
+- The initial installation process was interrupted and left incomplete.
+
+SOLUTION:
+1. Re-run the installer simulator to restore missing files. Open PowerShell in the project root and run:
+   python installer\setup_simulator.py --action install
+
+WORKAROUND:
+- (none)
+
+PRODUCTS:
+LineDrawApp Simulator
+
+APPLIES TO:
+LineDrawApp v1.0.0 and above.
+
+ADDITIONAL INFORMATION:
+This validation step checks for file existence on disk before attempting to compute cryptographic hashes. It runs immediately when the application starts.
+
+NOTES:
+- You can manually simulate this error by running: Remove-Item dist\libs\render_engine.dll before launching the EXE.
+
+SOURCE:
+LineDrawApp internal documentation

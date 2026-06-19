@@ -1,0 +1,15 @@
+Error Code: E1603
+
+Problem:
+License validation failed during installation.
+
+Causes:
+- Invalid or expired license key
+- License server unreachable
+- System clock out of sync with license server
+
+Solutions:
+- Verify the license key is correct and not expired
+- Check network connectivity to the license server
+- Synchronize the system date and time
+- Contact AISLM support for license reactivation

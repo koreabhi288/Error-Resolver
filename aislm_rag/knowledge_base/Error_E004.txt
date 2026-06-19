@@ -1,0 +1,46 @@
+TITLE:
+Error E004 during launch of LineDrawApp
+
+ERROR CODE:
+Error E004
+
+ERROR MESSAGE:
+Insufficient permissions to read dependency file.
+
+PROBLEM:
+The application cannot verify a dependency because the operating system is blocking read access to the file.
+
+ISSUE:
+A required dependency file exists on disk, but the process attempting to open it for SHA-256 hash calculation encounters a PermissionError.
+
+SYMPTOMS:
+- The LineDrawApp GUI fails to open.
+- An error dialog appears showing "[E004] CRITICAL" and the path of the locked file.
+- The validation.log records a permission failure with ErrorCode=E004.
+
+CAUSE:
+- Another process (like a text editor, backup software, or antivirus scanner) has placed an exclusive file lock on the dependency file.
+- File permissions were restricted manually by a system administrator, preventing the current user from reading the file.
+
+SOLUTION:
+1. Close any applications that might be using or locking the files in the dist/ directory.
+2. Ensure the user account running the application has read permissions for all files in the installation directory.
+3. Temporarily disable antivirus software that might be scanning the files upon access.
+
+WORKAROUND:
+- Try running the application as Administrator.
+
+PRODUCTS:
+LineDrawApp Simulator
+
+APPLIES TO:
+LineDrawApp v1.0.0 and above.
+
+ADDITIONAL INFORMATION:
+This error is caught during the file read operation (open) before the SHA-256 hashing process can begin.
+
+NOTES:
+- You can manually simulate this error by exclusively locking a dependency file using a script before launching the EXE.
+
+SOURCE:
+LineDrawApp internal documentation

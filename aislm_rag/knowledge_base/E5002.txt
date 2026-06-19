@@ -1,0 +1,14 @@
+Error Code: E5002
+
+Problem:
+Installation service failed to start.
+
+Causes:
+- Windows Installer service is stopped or disabled
+- Insufficient user privileges
+- Conflicting background process locking installation files
+
+Solutions:
+- Start the Windows Installer service (services.msc)
+- Run the installer as Administrator
+- Close applications that may lock AISLM files and retry

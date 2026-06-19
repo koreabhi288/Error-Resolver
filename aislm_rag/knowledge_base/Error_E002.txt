@@ -1,0 +1,46 @@
+TITLE:
+Error E002 during launch of LineDrawApp
+
+ERROR CODE:
+Error E002
+
+ERROR MESSAGE:
+Dependency validation failed — file modified or corrupted.
+
+PROBLEM:
+The application refuses to start because a dependency file does not match its expected cryptographic signature.
+
+ISSUE:
+The SHA-256 hash of a file on disk does not match the expected hash recorded in the manifest.json file during installation.
+
+SYMPTOMS:
+- The LineDrawApp GUI fails to open (if the modified file is critical).
+- An error dialog appears showing "[E002] CRITICAL" and stating the specific file that was modified.
+- If the modified file is non-critical (like resources/theme.json), the app launches normally but a warning is written to the validation.log.
+
+CAUSE:
+- A user manually edited a configuration file (e.g., app_config.ini).
+- A file was corrupted during a failed software update or due to disk errors.
+- Malware or unauthorized software altered a DLL component.
+
+SOLUTION:
+1. Re-run the installer simulator to replace corrupted files with clean versions and regenerate the manifest hashes. Open PowerShell and run:
+   python installer\setup_simulator.py --action install
+
+WORKAROUND:
+- (none)
+
+PRODUCTS:
+LineDrawApp Simulator
+
+APPLIES TO:
+LineDrawApp v1.0.0 and above.
+
+ADDITIONAL INFORMATION:
+The validation.log records both the expected hash from the manifest and the actual hash calculated from the file on disk to aid in troubleshooting.
+
+NOTES:
+- You can manually simulate this error by opening dist\config\app_config.ini in a text editor and adding or changing text before launching the EXE.
+
+SOURCE:
+LineDrawApp internal documentation

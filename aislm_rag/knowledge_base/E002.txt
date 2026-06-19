@@ -1,0 +1,14 @@
+Error Code: E002
+
+Problem:
+Insufficient disk space for installation.
+
+Causes:
+- Target drive has less than the required free space
+- Temporary folder is full
+- Large log files consuming disk space
+
+Solutions:
+- Free up at least 2 GB on the installation drive
+- Clear the system temp directory
+- Choose a different installation path with sufficient space
